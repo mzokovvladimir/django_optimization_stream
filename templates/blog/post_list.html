@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head><title>Performance Test</title></head>
+<body>
+    <h1>Список постів (Тест Оптимізації)</h1>
+    <ul>
+        {% for post in posts %}
+            <li>
+                <h3>{{ post.title }}</h3>
+                <p>Автор: <strong>{{ post.author.username }}</strong> (Біо: {{ post.author.profile.bio }})</p>
+                <p>Теги:
+                    {% for tag in post.tags.all %}
+                        <span>#{{ tag.name }} </span>
+                    {% endfor %}
+                </p>
+                <p>Кількість коментарів: {{ post.comments.count }}</p>
+                <hr>
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
